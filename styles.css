@@ -1,0 +1,246 @@
+:root {
+  --canvas: #ececec;
+  --bezel: #ffffff;
+  --screen: #000000;
+  --text-white: #ffffff;
+  --text-muted: #7b7b80;
+  --amber: #f59e0b;
+  --amber-bg: #3b2608;
+  --green: #34d399;
+  --green-bg: #0f3322;
+  --pill-dark: #232326;
+  --pill-dark-hover: #2f2f34;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--canvas);
+  color: var(--text-white);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+/* =========================
+   Compact Dynamic Island
+   ========================= */
+.island-pill {
+  width: min(320px, 85%);
+  background-color: var(--screen);
+  border-radius: 999px;
+  padding: 0.7rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.island-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--amber);
+}
+
+.island-time {
+  font-size: 0.98rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+  letter-spacing: 0.01em;
+}
+
+/* =========================
+   Main Device Frame & Screen
+   ========================= */
+.device-frame {
+  width: 100%;
+  background-color: var(--bezel);
+  border-radius: 42px;
+  padding: 1.15rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stopwatch-screen {
+  background-color: var(--screen);
+  border-radius: 32px;
+  padding: 1.65rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.screen-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.main-time {
+  font-size: clamp(2.35rem, 6vw, 3.25rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+/* Recent Lap Pills */
+.lap-pills {
+  display: flex;
+  gap: 0.55rem;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+  min-height: 40px;
+  align-items: center;
+}
+
+.lap-pill {
+  flex: 0 0 auto;
+  background-color: #1c1c1e;
+  color: #c7c7cc;
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 0.55rem 0.95rem;
+  border-radius: 12px;
+}
+
+.lap-empty {
+  font-size: 0.85rem;
+  color: #48484a;
+}
+
+/* Right Controls */
+.screen-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.pill-btn {
+  width: 126px;
+  height: 54px;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.pill-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.pill-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--green-bg);
+  color: var(--green);
+}
+
+.btn-primary.running {
+  background-color: var(--amber-bg);
+  color: var(--amber);
+}
+
+.btn-secondary {
+  background-color: var(--pill-dark);
+  color: var(--text-white);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--pill-dark-hover);
+}
+
+/* =========================
+   Expanded Lap History
+   ========================= */
+.lap-history {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.85rem 0.35rem;
+  color: #1c1c1e;
+}
+
+.lap-history-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6e6e73;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e5ea;
+}
+
+.lap-list {
+  list-style: none;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.lap-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid #f2f2f7;
+}
+
+.lap-list li:last-child {
+  border-bottom: none;
+}
+
+.lap-num {
+  color: #6e6e73;
+  font-weight: 500;
+}
+
+@media (max-width: 520px) {
+  .stopwatch-screen {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .screen-right {
+    flex-direction: row;
+  }
+
+  .pill-btn {
+    flex: 1;
+  }
+}

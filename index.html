@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task-02 — Stopwatch Web Application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <!-- Compact Dynamic Island Pill -->
+    <div class="island-pill" aria-label="Compact stopwatch">
+      <svg class="island-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 9v4l2.5 1.5" />
+        <path d="M9 2h6" />
+      </svg>
+      <span class="island-time" id="islandTime">00:00,00</span>
+    </div>
+
+    <!-- Main Stopwatch Bezel & Widget -->
+    <section class="device-frame" aria-label="Stopwatch">
+      <div class="stopwatch-screen">
+        <div class="screen-left">
+          <span class="label">Stopwatch</span>
+          <div class="main-time" id="mainTime">00:00,00</div>
+          <div class="lap-pills" id="lapPills" aria-label="Recent laps">
+            <span class="lap-empty">No laps recorded</span>
+          </div>
+        </div>
+
+        <div class="screen-right">
+          <button class="pill-btn btn-primary" id="startPauseBtn" type="button">Start</button>
+          <button class="pill-btn btn-secondary" id="lapResetBtn" type="button" disabled>Lap</button>
+        </div>
+      </div>
+
+      <!-- Expanded Lap History (appears when laps exist) -->
+      <div class="lap-history" id="lapHistory" hidden>
+        <div class="lap-history-head">
+          <span>Lap History</span>
+          <span id="lapCount">0 laps</span>
+        </div>
+        <ul class="lap-list" id="lapList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
